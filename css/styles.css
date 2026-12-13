@@ -11,7 +11,7 @@
       }
 
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; scroll-padding-top: 100px; }
       body {
         margin: 0;
         background: var(--paper);
@@ -22,7 +22,7 @@
       button, input { font: inherit; }
       button { cursor: pointer; }
       .shell { max-width: 1440px; margin: auto; padding: 0 6.1%; }
-      .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+      .topbar { position: sticky; z-index: 20; top: 0; height: 82px; display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
       .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
       .brand-mark { width: 35px; height: 35px; border-radius: 12px; background: var(--green); color: white; display: grid; place-items: center; }
       .brand-mark svg { width: 20px; }
@@ -33,7 +33,6 @@
       .nav-actions { display: flex; align-items: center; gap: 20px; }
       .signin { border: 0; padding: 0; color: #53605a; background: transparent; text-decoration: none; font-size: 13px; font-weight: 600; }
       .signin:hover { color: var(--green); }
-      .owner-login { cursor: pointer; }
       .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: var(--green); background: #e4ece5; font-size: 12px; font-weight: 700; }
       .mobile-menu { display: none; border: 0; background: transparent; padding: 7px; color: var(--ink); }
 
@@ -83,10 +82,11 @@
       .slide-count { margin-left: 3px; color: rgba(255,255,255,.82); font-size: 9px; letter-spacing: 1px; }
       .promise-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 0; padding: 17px 22px; border: 1px solid var(--line); border-radius: 12px; background: white; }
       .promise-item { display: flex; align-items: center; gap: 11px; }
-      .promise-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--green); background: var(--mint); font-size: 19px; }
+      .promise-icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 10px; color: var(--green); background: var(--mint); font-size: 21px; line-height: 1; text-align: center; }
       .promise-item strong, .promise-item span { display: block; }
+      .promise-item div { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
       .promise-item strong { font-size: 11px; }
-      .promise-item div span { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .promise-item div span { margin: 0; color: var(--muted); font-size: 10px; }
 
       .main { padding-top: 42px; padding-bottom: 70px; }
       .intro-row { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 20px; }
@@ -169,9 +169,15 @@
       .contact-banner .section-kicker { color: #b7d6bf; }
       .contact-banner h2 { margin-top: 7px; font-size: 24px; }
       .contact-banner p { margin: 7px 0 0; color: rgba(255,255,255,.76); font-size: 11px; }
+      .contact-banner p a { color: white; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .contact-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
       .contact-button { display: inline-flex; align-items: center; gap: 15px; padding: 12px 15px; border-radius: 8px; color: var(--green); background: white; text-decoration: none; font-size: 10px; font-weight: 700; white-space: nowrap; }
+      .contact-button.contact-whatsapp { color: white; background: #248b50; }
       .content-disclaimer { margin: 17px 0 0; color: #8a938c; font-size: 9px; line-height: 1.6; }
 
+      .whatsapp-float { position: fixed; z-index: 8; bottom: 25px; left: 27px; display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 13px; border-radius: 30px; color: white; background: #20a85a; box-shadow: 0 9px 24px rgba(28,78,53,.24); font-size: 12px; font-weight: 700; text-decoration: none; }
+      .whatsapp-float:hover { background: #168548; }
+      .whatsapp-float svg { width: 19px; height: 19px; }
       .assistant-toggle { position: fixed; z-index: 10; right: 27px; bottom: 25px; border: 0; border-radius: 30px; background: var(--green); color: white; box-shadow: 0 9px 24px rgba(28,78,53,.28); display: flex; align-items: center; gap: 9px; padding: 12px 17px 12px 13px; font-size: 12px; font-weight: 700; }
       .assistant-toggle:hover { background: var(--green-dark); }
       .assistant-toggle svg { width: 19px; height: 19px; }
@@ -200,6 +206,10 @@
       .toast.show { transform: translate(-50%, 0); opacity: 1; }
       .admin-backdrop { position: fixed; z-index: 30; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 20px; background: rgba(15, 29, 21, .62); backdrop-filter: blur(5px); }
       .admin-backdrop[hidden], [hidden] { display: none !important; }
+      .admin-route-mode { min-height: 100vh; background: #f3f5f1; }
+      .admin-route-mode .shell, .admin-route-mode .assistant-panel, .admin-route-mode .assistant-toggle, .admin-route-mode .whatsapp-float { display: none; }
+      .admin-route-mode .admin-backdrop { position: relative; inset: auto; min-height: 100vh; padding: 32px 18px; background: transparent; backdrop-filter: none; }
+      .admin-route-mode .admin-dialog { width: min(1050px, 100%); max-height: none; }
       .admin-dialog { position: relative; width: min(990px, 100%); max-height: min(92vh, 900px); overflow-y: auto; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 28px 90px rgba(0,0,0,.24); }
       .admin-close { position: sticky; z-index: 2; top: 13px; float: right; width: 34px; height: 34px; margin: 13px 13px -47px 0; border: 1px solid var(--line); border-radius: 50%; color: #66716a; background: white; font-size: 22px; }
       .admin-login { width: min(430px, 100%); margin: auto; padding: 48px 40px 36px; text-align: center; }
@@ -236,7 +246,14 @@
       .admin-row-actions button { border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; color: var(--green); background: white; font-size: 9px; font-weight: 700; }
       .admin-row-actions .admin-delete { color: #a23c3c; }
       .admin-empty { padding: 25px 12px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); text-align: center; font-size: 10px; }
-      .footer { border-top: 1px solid var(--line); color: #849087; padding: 23px 0 28px; text-align: center; font-size: 10px; }
+      .footer { margin-top: 18px; border-top: 1px solid var(--line); color: #849087; padding: 23px 0 28px; font-size: 10px; }
+      .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+      .footer-brand a { color: var(--ink); font: 800 17px "Manrope", sans-serif; text-decoration: none; }
+      .footer-brand p { margin: 7px 0 0; color: var(--muted); line-height: 1.6; }
+      .footer-contact { display: flex; align-items: center; gap: 18px; }
+      .footer-contact strong { color: var(--ink); }
+      .footer-contact a { color: var(--green); font-weight: 700; text-decoration: none; }
+      .footer-bottom { margin-top: 19px; padding-top: 13px; border-top: 1px solid var(--line); color: #849087; font-size: 9px; }
 
       @media (max-width: 900px) {
         .shell { padding: 0 4%; }
@@ -249,10 +266,10 @@
         .project-card-featured .project-image { height: 230px; }
       }
       @media (max-width: 620px) {
+        html { scroll-padding-top: 82px; }
         .shell { padding: 0 17px; }
         .topbar { height: 67px; }
-        .nav-links, .signin:not(.owner-login) { display: none; }
-        .owner-login { display: inline-flex; align-items: center; }
+        .nav-links, .signin { display: none; }
         .mobile-menu { display: block; }
         .nav-actions { gap: 12px; }
         .hero { min-height: 460px; align-items: flex-start; border-radius: 15px; background-position: 63% center; }
@@ -270,7 +287,8 @@
         .hero-note-label { font-size: 7px; }
         .promise-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 15px 8px; }
         .promise-item { align-items: center; flex-direction: column; gap: 7px; text-align: center; }
-        .promise-icon { width: 36px; height: 36px; }
+        .promise-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 19px; }
+        .promise-item div { align-items: center; text-align: center; }
         .promise-item strong { font-size: 9px; line-height: 1.35; }
         .promise-item div span { font-size: 8px; line-height: 1.4; }
         .main { padding-top: 32px; }
@@ -290,6 +308,10 @@
         .delivered-image { height: 210px; }
         .contact-banner { align-items: flex-start; flex-direction: column; margin-top: 55px; padding: 25px 22px; }
         .contact-banner h2 { font-size: 22px; }
+        .contact-actions { justify-content: flex-start; }
+        .footer-main { flex-direction: column; gap: 18px; }
+        .footer-contact { align-items: flex-start; flex-direction: column; gap: 10px; }
+        .whatsapp-float { left: 15px; bottom: 15px; }
         .admin-backdrop { align-items: start; padding: 8px; }
         .admin-dialog { max-height: 96vh; border-radius: 13px; }
         .admin-login { padding: 42px 22px 24px; }

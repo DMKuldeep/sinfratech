@@ -56,8 +56,14 @@ let cards = [];
       ];
       const hero = document.querySelector(".hero");
       const heroDots = document.getElementById("hero-dots");
+      const isAdminRoute = new URLSearchParams(window.location.search).get("admin") === "1";
       let activeSlide = 0;
       let heroTimer;
+
+      if (isAdminRoute) {
+        document.body.classList.add("admin-route-mode");
+        document.getElementById("admin-backdrop").hidden = false;
+      }
 
       function showSlide(index) {
         activeSlide = (index + heroSlides.length) % heroSlides.length;
@@ -242,6 +248,10 @@ let cards = [];
       }
 
       function closeAdminPanel() {
+        if (isAdminRoute) {
+          window.location.href = new URL("./index.html", window.location.href).href;
+          return;
+        }
         adminBackdrop.hidden = true;
       }
 
@@ -293,7 +303,6 @@ let cards = [];
         adminListingList.replaceChildren(...rows);
       }
 
-      document.getElementById("owner-login").addEventListener("click", openAdminPanel);
       document.getElementById("admin-close").addEventListener("click", closeAdminPanel);
       adminBackdrop.addEventListener("click", event => {
         if (event.target === adminBackdrop) closeAdminPanel();
