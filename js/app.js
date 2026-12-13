@@ -123,7 +123,25 @@ let cards = [];
         }
       }
 
-      listingRecords = loadStoredListings() || seedListings;
+      const storedListings = loadStoredListings();
+      if (!storedListings) {
+        listingRecords = seedListings;
+      } else {
+        const previousSamplePrices = new Map([
+          ["sample-1", 7200000],
+          ["sample-2", 9600000],
+          ["sample-3", 32000],
+          ["sample-4", 14800000],
+          ["sample-5", 5200000],
+          ["sample-6", 38000]
+        ]);
+        const currentSamples = new Map(seedListings.map(listing => [listing.id, listing]));
+        listingRecords = storedListings.map(listing => {
+          const sample = currentSamples.get(listing.id);
+          if (!sample || Number(listing.price) !== previousSamplePrices.get(listing.id)) return listing;
+          return { ...listing, price: sample.price, listing: sample.listing, badge: sample.badge, search: sample.search };
+        });
+      }
 
       function validPhotoUrl(value) {
         try {
@@ -210,8 +228,13 @@ let cards = [];
 
       function renderListings() {
         const sorted = [...listingRecords];
-        if (sortSelect?.value === "Price: low to high") sorted.sort((a, b) => Number(a.price) - Number(b.price));
-        if (sortSelect?.value === "Price: high to low") sorted.sort((a, b) => Number(b.price) - Number(a.price));
+        const priceDirection = sortSelect?.value === "price-low" ? 1 : sortSelect?.value === "price-high" ? -1 : 0;
+        if (priceDirection) {
+          sorted.sort((a, b) => {
+            const priceDifference = Number(a.price) - Number(b.price);
+            return priceDifference ? priceDirection * priceDifference : a.title.localeCompare(b.title, "en");
+          });
+        }
         cards = sorted.map(createListingCard);
         listingGrid.replaceChildren(...cards, emptyState);
         applyFilters();
@@ -364,6 +387,10 @@ let cards = [];
           showToast("Fill in all required listing details.");
           return;
         }
+        if (listing.price > 7000000) {
+          showToast("Listing prices must be ₹70 L or less.");
+          return;
+        }
         const isEditing = Boolean(formData.get("id"));
         const nextListings = isEditing
           ? listingRecords.map(existing => existing.id === listing.id ? listing : existing)
@@ -412,7 +439,7 @@ let cards = [];
         cards.forEach(card => {
           const text = card.dataset.search;
           const queryMatch = !words.length || words.some(word => text.includes(word));
-          const priceMatch = !activeFilter || activeFilter.type !== "price" || (card.dataset.listing === "sale" && Number(card.dataset.price) < activeFilter.max);
+          const priceMatch = !activeFilter || activeFilter.type !== "price" || (card.dataset.listing === "sale" && Number(card.dataset.price) <= activeFilter.max);
           const bedsMatch = !activeFilter || activeFilter.type !== "beds" || Number(card.dataset.beds) >= activeFilter.min;
           const typeMatch = !activeFilter || activeFilter.type !== "type" || card.dataset.type === activeFilter.value;
           const show = queryMatch && priceMatch && bedsMatch && typeMatch;
@@ -440,7 +467,7 @@ let cards = [];
       }
       document.getElementById("price-filter").addEventListener("click", () => {
         if (activeFilter?.type === "price") { activeFilter = null; filterChip.classList.remove("visible"); applyFilters(); return; }
-        setFilter({ type: "price", max: 10000000 }, "Under ₹1 Cr");
+        setFilter({ type: "price", max: 7000000 }, "Up to ₹70 L");
       });
       document.getElementById("beds-filter").addEventListener("click", () => {
         if (activeFilter?.type === "beds") { activeFilter = null; filterChip.classList.remove("visible"); applyFilters(); return; }
@@ -525,9 +552,11 @@ let cards = [];
       }
       function respondToMessage(text) {
         const normalized = text.toLowerCase();
-        if (normalized.includes("under") && (normalized.includes("90") || normalized.includes("crore") || normalized.includes("1 cr"))) {
+        if ((normalized.includes("under") || normalized.includes("up to")) && (normalized.includes("70") || normalized.includes("90") || normalized.includes("crore") || normalized.includes("1 cr"))) {
           searchInput.value = "";
-          setFilter({ type: "price", max: normalized.includes("90") && !normalized.includes("crore") ? 9000000 : 10000000 }, normalized.includes("90") && !normalized.includes("crore") ? "Under ₹90 L" : "Under ₹1 Cr");
+          const max = normalized.includes("70") ? 7000000 : normalized.includes("90") && !normalized.includes("crore") && !normalized.includes("1 cr") ? 9000000 : 10000000;
+          const label = max === 7000000 ? "Up to ₹70 L" : max === 9000000 ? "Under ₹90 L" : "Under ₹1 Cr";
+          setFilter({ type: "price", max }, label);
           return "I’ve narrowed the homes to your budget. Want to tell me which neighborhood feels right?";
         }
         if (normalized.includes("bed")) {

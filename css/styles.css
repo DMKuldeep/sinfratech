@@ -249,11 +249,13 @@
       .admin-empty { padding: 25px 12px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); text-align: center; font-size: 10px; }
       .footer { margin-top: 18px; border-top: 1px solid var(--line); color: #849087; padding: 23px 0 28px; font-size: 10px; }
       .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-      .footer-brand a { color: var(--ink); font: 800 17px "Manrope", sans-serif; text-decoration: none; }
+      .footer-brand { max-width: 330px; }
+      .footer-brand strong { color: var(--ink); font: 800 15px "Manrope", sans-serif; }
       .footer-brand p { margin: 7px 0 0; color: var(--muted); line-height: 1.6; }
-      .footer-contact { display: flex; align-items: center; gap: 18px; }
-      .footer-contact strong { color: var(--ink); }
-      .footer-contact a { color: var(--green); font-weight: 700; text-decoration: none; }
+      .footer-links, .footer-contact { display: flex; align-items: flex-start; flex-direction: column; gap: 10px; }
+      .footer-links strong, .footer-contact strong { color: var(--ink); }
+      .footer-links a, .footer-contact a { color: var(--green); font-weight: 700; text-decoration: none; }
+      .footer-links a:hover, .footer-contact a:hover { text-decoration: underline; }
       .footer-bottom { margin-top: 19px; padding-top: 13px; border-top: 1px solid var(--line); color: #849087; font-size: 9px; }
 
       @media (max-width: 900px) {
@@ -312,7 +314,6 @@
         .contact-banner h2 { font-size: 22px; }
         .contact-actions { justify-content: flex-start; }
         .footer-main { flex-direction: column; gap: 18px; }
-        .footer-contact { align-items: flex-start; flex-direction: column; gap: 10px; }
         .whatsapp-float { left: 15px; bottom: 15px; }
         .admin-backdrop { align-items: start; padding: 8px; }
         .admin-dialog { max-height: 96vh; border-radius: 13px; }
