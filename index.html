@@ -18,22 +18,24 @@
           <span class="brand-name">Siddharth Infratech</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
-          <a class="active" href="#homes">Discover</a><a href="#homes">Buy</a><a href="#homes">Rent</a><a href="#homes">Sell</a>
+          <a class="active" href="#">Home</a><a href="#homes">New listings</a><a href="#upcoming-projects">Upcoming</a><a href="#completed-projects">Delivered</a>
         </nav>
         <div class="nav-actions">
-          <a class="signin" href="#homes">Sign in</a><span class="avatar" aria-label="Profile">JD</span>
+          <button class="signin owner-login" id="owner-login">Owner login</button>
+          <span class="avatar" aria-label="Siddharth Infratech">SI</span>
           <button class="mobile-menu" aria-label="Open menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </header>
 
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> A better way to find home</div>
-          <h1 id="hero-title">Find a place<br />that feels like you.</h1>
-          <p class="hero-copy">Tell us what home means to you. We'll help you find it.</p>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span id="hero-eyebrow">Low-rise living, thoughtfully planned</span></div>
+          <h1 id="hero-title">Independent floors.<br />A place of your own.</h1>
+          <p class="hero-copy" id="hero-copy">Explore well-planned builder floors with green spaces and a temple close to home.</p>
+          <a class="hero-cta" href="#upcoming-projects">Explore projects <span aria-hidden="true">↗</span></a>
           <form class="search-box" id="search-form">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-            <input id="search-input" type="search" aria-label="Describe your ideal home" placeholder="Try “a sunny 2-bed near the park in Brooklyn”" autocomplete="off" />
+            <input id="search-input" type="search" aria-label="Describe your ideal home" placeholder="Search by city, budget, or home type" autocomplete="off" />
             <button type="button" class="voice-btn" id="voice-search" aria-label="Search by voice" title="Search by voice">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
             </button>
@@ -41,20 +43,32 @@
           </form>
           <div class="voice-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg> Search naturally, or tap the mic and just say it.</div>
         </div>
-        <div class="hero-note">Thoughtful homes, <strong>handpicked for you</strong></div>
+        <div class="hero-note"><span class="hero-note-label">Siddharth Infratech</span><strong id="hero-note">Low-rise builder floors</strong></div>
+        <div class="hero-controls" aria-label="Banner slides">
+          <button type="button" class="hero-arrow" id="hero-prev" aria-label="Previous banner">←</button>
+          <div class="hero-dots" id="hero-dots"></div>
+          <button type="button" class="hero-arrow" id="hero-next" aria-label="Next banner">→</button>
+          <span class="slide-count" id="slide-count">01 / 03</span>
+        </div>
+      </section>
+
+      <section class="promise-strip" aria-label="Our approach">
+        <div class="promise-item"><span class="promise-icon">⌂</span><div><strong>Low-rise builder floors</strong><span>More privacy, less high-rise living</span></div></div>
+        <div class="promise-item"><span class="promise-icon">◇</span><div><strong>Community park</strong><span>Open green space close to home</span></div></div>
+        <div class="promise-item"><span class="promise-icon">ॐ</span><div><strong>Temple in the community</strong><span>A peaceful place for daily rituals</span></div></div>
       </section>
 
       <main class="main" id="homes">
         <div class="intro-row">
-          <div><div class="section-kicker">Your next chapter</div><h2>Homes you might love</h2></div>
-          <div class="match-label"><strong id="result-count">6 homes</strong> curated for you</div>
+          <div><div class="section-kicker">Fresh on the market</div><h2>New listings</h2></div>
+          <div class="match-label"><strong id="result-count">6 homes</strong> to explore</div>
         </div>
 
         <div class="toolbar">
           <div class="filters" aria-label="Filter homes">
             <button class="filter-btn" id="price-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Price <span>⌄</span></button>
-            <button class="filter-btn" id="beds-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M5 10V6a2 2 0 0 1 2-2h3v6m4 0V4h3a2 2 0 0 1 2 2v4"/></svg> Beds & baths <span>⌄</span></button>
-            <button class="filter-btn" id="type-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18m0-14h6v14M8 9v.01M8 12v.01M8 15v.01m8-1v.01m0 3v.01"/></svg> Home type <span>⌄</span></button>
+            <button class="filter-btn" id="beds-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M5 10V6a2 2 0 0 1 2-2h3v6m4 0V4h3a2 2 0 0 1 2 2v4"/></svg> BHK <span>⌄</span></button>
+            <button class="filter-btn" id="type-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18m0-14h6v14M8 9v.01M8 12v.01M8 15v.01m8-1v.01m0 3v.01"/></svg> Property type <span>⌄</span></button>
             <button class="filter-btn" id="more-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10m-7 6h4"/></svg> More filters</button>
           </div>
           <div class="toolbar-right">
@@ -64,38 +78,124 @@
         </div>
         <div class="active-filters"><span class="active-filter" id="filter-chip"><span id="filter-chip-text"></span><button aria-label="Remove filter" id="clear-filter">×</button></span></div>
 
-        <section class="listings" id="listing-grid" aria-label="Homes for sale">
-          <article class="property-card" data-price="895000" data-listing="sale" data-beds="2" data-type="apartment" data-search="brooklyn williamsburg sunny apartment park rooftop garden">
+        <section class="listings" id="listing-grid" aria-label="New property listings">
+          <article class="property-card" data-badge="NEW LISTING" data-price="7200000" data-listing="sale" data-beds="2" data-type="builder-floor" data-search="noida greater noida west 2 bhk low rise builder floor balcony family park temple">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80')"><span class="tag">JUST LISTED</span><button class="heart" aria-label="Save Willow House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 12</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$895,000</div><div class="beds">2 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,240 sqft</div></div><p class="address">48 Berry St, Williamsburg, Brooklyn</p><div class="card-bottom"><span class="property-name">Willow House</span><span class="listing-type">For sale</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹72 L</div><div class="beds">2 BHK&nbsp; · &nbsp;2 bath&nbsp; · &nbsp;1,180 sq.ft.</div></div><p class="address">Sector 1, Greater Noida West</p><div class="card-bottom"><span class="property-name">Siddharth Nest</span><span class="listing-type">For sale</span></div></div>
           </article>
-          <article class="property-card" data-price="1250000" data-listing="sale" data-beds="3" data-type="house" data-search="brooklyn park slope townhouse brownstone garden tree-lined">
+          <article class="property-card" data-badge="LOW-RISE LIVING" data-price="9600000" data-listing="sale" data-beds="3" data-type="builder-floor" data-search="noida sector 150 3 bhk low rise builder floor park temple family">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80')"><span class="tag">OPEN SUN · 12–3</span><button class="heart" aria-label="Save The Maple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 18</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$1,250,000</div><div class="beds">3 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,860 sqft</div></div><p class="address">712 Carroll St, Park Slope, Brooklyn</p><div class="card-bottom"><span class="property-name">The Maple</span><span class="listing-type">For sale</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹96 L</div><div class="beds">3 BHK&nbsp; · &nbsp;2 bath&nbsp; · &nbsp;1,540 sq.ft.</div></div><p class="address">Sector 150, Noida</p><div class="card-bottom"><span class="property-name">Siddharth Greens</span><span class="listing-type">For sale</span></div></div>
           </article>
-          <article class="property-card" data-price="4200" data-listing="rent" data-beds="2" data-type="apartment" data-search="manhattan west village rental apartment quiet balcony">
+          <article class="property-card" data-badge="FOR RENT" data-price="32000" data-listing="rent" data-beds="2" data-type="builder-floor" data-search="noida sector 137 rental 2 bhk low rise builder floor park temple">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80')"><span class="tag">PRICE IMPROVED</span><button class="heart" aria-label="Save West 10th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 9</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$4,200 <span>/ month</span></div><div class="beds">2 bd&nbsp; · &nbsp;1 ba&nbsp; · &nbsp;980 sqft</div></div><p class="address">76 W 10th St, West Village, Manhattan</p><div class="card-bottom"><span class="property-name">West 10th</span><span class="listing-type">For rent</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹32,000 <span>/ month</span></div><div class="beds">2 BHK&nbsp; · &nbsp;2 bath&nbsp; · &nbsp;1,050 sq.ft.</div></div><p class="address">Sector 137, Noida</p><div class="card-bottom"><span class="property-name">Urban Vista</span><span class="listing-type">For rent</span></div></div>
           </article>
-          <article class="property-card" data-price="1450000" data-listing="sale" data-beds="4" data-type="house" data-search="queens astoria family home backyard garden house">
+          <article class="property-card" data-badge="SPACIOUS FLOOR" data-price="14800000" data-listing="sale" data-beds="4" data-type="builder-floor" data-search="yamuna expressway 4 bhk low rise builder floor garden park temple family">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80')"><span class="tag">GREAT VALUE</span><button class="heart" aria-label="Save Juniper Place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 15</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$1,450,000</div><div class="beds">4 bd&nbsp; · &nbsp;3 ba&nbsp; · &nbsp;2,100 sqft</div></div><p class="address">31 35th St, Astoria, Queens</p><div class="card-bottom"><span class="property-name">Juniper Place</span><span class="listing-type">For sale</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹1.48 Cr</div><div class="beds">4 BHK&nbsp; · &nbsp;4 bath&nbsp; · &nbsp;2,450 sq.ft.</div></div><p class="address">Yamuna Expressway, Greater Noida</p><div class="card-bottom"><span class="property-name">Siddharth Villas</span><span class="listing-type">For sale</span></div></div>
           </article>
-          <article class="property-card" data-price="675000" data-listing="sale" data-beds="1" data-type="apartment" data-search="brooklyn dumbo loft apartment waterfront views">
+          <article class="property-card" data-badge="BUILDER FLOOR" data-price="5200000" data-listing="sale" data-beds="2" data-type="builder-floor" data-search="noida sector 62 2 bhk low rise builder floor park temple investment">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80')"><span class="tag">WATERFRONT</span><button class="heart" aria-label="Save Harbor Loft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 8</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$675,000</div><div class="beds">1 bd&nbsp; · &nbsp;1 ba&nbsp; · &nbsp;890 sqft</div></div><p class="address">60 Water St, DUMBO, Brooklyn</p><div class="card-bottom"><span class="property-name">Harbor Loft</span><span class="listing-type">For sale</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹52 L</div><div class="beds">2 BHK&nbsp; · &nbsp;2 bath&nbsp; · &nbsp;920 sq.ft.</div></div><p class="address">Sector 62, Noida</p><div class="card-bottom"><span class="property-name">Siddharth Corner</span><span class="listing-type">For sale</span></div></div>
           </article>
-          <article class="property-card" data-price="5600" data-listing="rent" data-beds="3" data-type="apartment" data-search="manhattan chelsea rental apartment terrace sunny">
+          <article class="property-card" data-badge="FOR RENT" data-price="38000" data-listing="rent" data-beds="3" data-type="builder-floor" data-search="indirapuram ghaziabad rental 3 bhk low rise builder floor balcony park temple">
             <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80')"><span class="tag">PRIVATE TERRACE</span><button class="heart" aria-label="Save The Sol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 11</span></div>
-            <div class="card-body"><div class="price-line"><div class="price">$5,600 <span>/ month</span></div><div class="beds">3 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,350 sqft</div></div><p class="address">204 W 20th St, Chelsea, Manhattan</p><div class="card-bottom"><span class="property-name">The Sol</span><span class="listing-type">For rent</span></div></div>
+            <div class="card-body"><div class="price-line"><div class="price">₹38,000 <span>/ month</span></div><div class="beds">3 BHK&nbsp; · &nbsp;2 bath&nbsp; · &nbsp;1,420 sq.ft.</div></div><p class="address">Indirapuram, Ghaziabad</p><div class="card-bottom"><span class="property-name">City Courtyard</span><span class="listing-type">For rent</span></div></div>
           </article>
           <div class="empty-state" id="empty-state"><strong>No homes found just yet</strong>Try a different neighborhood or broaden your search.</div>
         </section>
+        <section class="projects-section" id="upcoming-projects" aria-labelledby="upcoming-title">
+          <div class="section-heading">
+          <div><div class="section-kicker">Low-rise homes, coming soon</div><h2 id="upcoming-title">Upcoming projects</h2><p>Explore builder floors planned around green space and community living.</p></div>
+            <a class="text-link" href="#contact">Register your interest <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-grid">
+            <article class="project-card project-card-featured">
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85')"><span class="project-badge">COMING SOON</span><span class="project-index">01</span></div>
+              <div class="project-info"><div class="project-location">GREATER NOIDA WEST</div><h3>Siddharth Green District</h3><p>Low-rise builder floors with a community park and temple.</p><div class="project-meta"><span>2 &amp; 3 BHK builder floors</span><a href="#contact" aria-label="Enquire about Siddharth Green District">Enquire <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card">
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85')"><span class="project-badge">REGISTER INTEREST</span><span class="project-index">02</span></div>
+              <div class="project-info"><div class="project-location">YAMUNA EXPRESSWAY</div><h3>Siddharth Avenue</h3><p>Independent low-rise homes with thoughtfully planned community spaces.</p><div class="project-meta"><span>Builder-floor preview</span><a href="#contact" aria-label="Enquire about Siddharth Avenue">Enquire <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+            <article class="project-card">
+              <div class="project-image" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85')"><span class="project-badge">IN PLANNING</span><span class="project-index">03</span></div>
+              <div class="project-info"><div class="project-location">NOIDA EXTENSION</div><h3>Siddharth Urban Homes</h3><p>Practical builder floors with green space for everyday family life.</p><div class="project-meta"><span>Builder-floor preview</span><a href="#contact" aria-label="Enquire about Siddharth Urban Homes">Enquire <span aria-hidden="true">↗</span></a></div></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="delivered-section" id="completed-projects" aria-labelledby="completed-title">
+          <div class="section-heading">
+            <div><div class="section-kicker">Made for living</div><h2 id="completed-title">Previous projects</h2><p>A look back at the places that shaped our journey.</p></div>
+            <span class="portfolio-note">Our portfolio</span>
+          </div>
+          <div class="delivered-grid">
+            <article class="delivered-card"><div class="delivered-image" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85')"><span class="delivered-status">COMPLETED</span></div><div class="delivered-info"><div><h3>Siddharth Orchard</h3><p>Greater Noida West</p></div><span class="delivered-arrow" aria-hidden="true">↗</span></div></article>
+            <article class="delivered-card"><div class="delivered-image" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85')"><span class="delivered-status">COMPLETED</span></div><div class="delivered-info"><div><h3>Siddharth Residency</h3><p>Ghaziabad</p></div><span class="delivered-arrow" aria-hidden="true">↗</span></div></article>
+            <article class="delivered-card"><div class="delivered-image" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85')"><span class="delivered-status">COMPLETED</span></div><div class="delivered-info"><div><h3>Siddharth Enclave</h3><p>Delhi NCR</p></div><span class="delivered-arrow" aria-hidden="true">↗</span></div></article>
+          </div>
+        </section>
+
+        <section class="contact-banner" id="contact">
+          <div><div class="section-kicker">Let's find your place</div><h2>Ready for a fresh start?</h2><p>Ask us about low-rise builder floors, upcoming projects, and community amenities.</p></div>
+          <a href="#assistant-panel" class="contact-button" id="contact-cta">Ask about a home <span aria-hidden="true">↗</span></a>
+        </section>
+        <div class="content-disclaimer">Project names, prices, and locations on this preview are sample content. Please confirm current availability and details with Siddharth Infratech.</div>
         <div class="footer">A little more home, a little less searching. &nbsp;© 2025 Siddharth Infratech</div>
       </main>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="admin-backdrop" id="admin-backdrop" hidden>
+      <section class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <button class="admin-close" id="admin-close" type="button" aria-label="Close owner panel">×</button>
+        <section class="admin-login" id="admin-login">
+          <span class="admin-mark">SI</span>
+          <div class="section-kicker">Siddharth Infratech</div>
+          <h2 id="admin-title">Owner sign in</h2>
+          <p>Sign in to manage builder-floor listings shown on this device.</p>
+          <form id="admin-login-form" class="admin-form">
+            <label>Email address<input name="email" type="email" autocomplete="username" required placeholder="owner@example.com" /></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" /></label>
+            <button type="submit" class="admin-primary">Sign in to owner panel</button>
+          </form>
+          <div class="demo-login-note"><strong>Frontend demo login</strong><br />owner@siddharthinfratech.com<br />floor123</div>
+          <p class="admin-security-note">Demo only: this static website has no secure server login. Listings are stored in this browser only.</p>
+        </section>
+        <section class="admin-dashboard" id="admin-dashboard" hidden>
+          <div class="admin-dashboard-head">
+            <div><div class="section-kicker">Listing management</div><h2>Owner dashboard</h2><p>Add or update a listing. Changes show on this device immediately.</p></div>
+            <button type="button" class="admin-logout" id="admin-logout">Sign out</button>
+          </div>
+          <div class="admin-columns">
+            <form id="listing-form" class="admin-form listing-form">
+              <input type="hidden" name="id" />
+              <h3 id="listing-form-title">Add a listing</h3>
+              <div class="form-grid">
+                <label>Listing title<input name="title" required maxlength="70" placeholder="e.g. Siddharth Floors" /></label>
+                <label>Status<select name="listing" required><option value="sale">For sale</option><option value="rent">For rent</option></select></label>
+                <label>Locality / address<input name="address" required maxlength="120" placeholder="Sector, city" /></label>
+                <label>Price in rupees<input name="price" type="number" min="1" step="any" required placeholder="e.g. 7200000" /></label>
+                <label>BHK<input name="beds" type="number" min="1" max="20" required value="2" /></label>
+                <label>Bathrooms<input name="baths" type="number" min="1" max="20" required value="2" /></label>
+                <label>Area (sq. ft.)<input name="area" type="number" min="1" required placeholder="e.g. 1180" /></label>
+                <label>Listing badge<input name="badge" maxlength="24" placeholder="NEW LISTING" /></label>
+              </div>
+              <label>Photo URL<input name="image" type="url" required placeholder="https://example.com/property-photo.jpg" /></label>
+              <label>Description<textarea name="description" rows="3" required maxlength="500" placeholder="Describe the floor, layout, nearby park, temple, and community amenities..."></textarea></label>
+              <label>Amenities (comma-separated)<input name="amenities" maxlength="180" placeholder="Community park, Temple, Parking" /></label>
+              <div class="admin-form-actions"><button type="submit" class="admin-primary" id="listing-submit">Publish listing</button><button type="button" class="admin-secondary" id="listing-cancel" hidden>Cancel edit</button></div>
+            </form>
+            <section class="admin-listings">
+              <div class="admin-listings-heading"><h3>Your listings</h3><span id="admin-listing-count"></span></div>
+              <div class="admin-listing-list" id="admin-listing-list"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </div>
     <section class="assistant-panel" id="assistant-panel" aria-label="Siddharth Infratech home-finding assistant">
       <div class="assistant-head">
         <span class="assistant-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></span>
@@ -103,8 +203,8 @@
         <button class="close-chat" id="close-chat" aria-label="Close assistant">×</button>
       </div>
       <div class="chat-messages" id="chat-messages">
-        <div class="message bot">Hi Jordan! Tell me what you’re looking for — a neighborhood, a budget, or just a feeling. I’ll help narrow it down.</div>
-        <div class="quick-prompts"><button type="button">Under $900k</button><button type="button">More bedrooms</button><button type="button">Near a park</button></div>
+        <div class="message bot">Welcome! I can help you explore low-rise builder floors, budgets, community parks, temples, and upcoming projects.</div>
+        <div class="quick-prompts"><button type="button">Under ₹90 lakh</button><button type="button">More bedrooms</button><button type="button">Near a park</button></div>
       </div>
       <form class="chat-compose" id="chat-form">
         <button type="button" class="chat-mic" id="chat-mic" aria-label="Speak to assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button>
