@@ -82,7 +82,8 @@
       .slide-count { margin-left: 3px; color: rgba(255,255,255,.82); font-size: 9px; letter-spacing: 1px; }
       .promise-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 0; padding: 17px 22px; border: 1px solid var(--line); border-radius: 12px; background: white; }
       .promise-item { display: flex; align-items: center; gap: 11px; }
-      .promise-icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 10px; color: var(--green); background: var(--mint); font-size: 21px; line-height: 1; text-align: center; }
+      .promise-icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 10px; color: var(--green); background: var(--mint); }
+      .promise-icon svg { display: block; width: 22px; height: 22px; }
       .promise-item strong, .promise-item span { display: block; }
       .promise-item div { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
       .promise-item strong { font-size: 11px; }
@@ -287,7 +288,8 @@
         .hero-note-label { font-size: 7px; }
         .promise-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 15px 8px; }
         .promise-item { align-items: center; flex-direction: column; gap: 7px; text-align: center; }
-        .promise-icon { flex-basis: 36px; width: 36px; height: 36px; font-size: 19px; }
+        .promise-icon { flex-basis: 36px; width: 36px; height: 36px; }
+        .promise-icon svg { width: 20px; height: 20px; }
         .promise-item div { align-items: center; text-align: center; }
         .promise-item strong { font-size: 9px; line-height: 1.35; }
         .promise-item div span { font-size: 8px; line-height: 1.4; }
