@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f4" />
+    <title>Siddharth Infratech — Find a place that feels like you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Siddharth Infratech home">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+          <span class="brand-name">Siddharth Infratech</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="active" href="#homes">Discover</a><a href="#homes">Buy</a><a href="#homes">Rent</a><a href="#homes">Sell</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="signin" href="#homes">Sign in</a><span class="avatar" aria-label="Profile">JD</span>
+          <button class="mobile-menu" aria-label="Open menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> A better way to find home</div>
+          <h1 id="hero-title">Find a place<br />that feels like you.</h1>
+          <p class="hero-copy">Tell us what home means to you. We'll help you find it.</p>
+          <form class="search-box" id="search-form">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="search-input" type="search" aria-label="Describe your ideal home" placeholder="Try “a sunny 2-bed near the park in Brooklyn”" autocomplete="off" />
+            <button type="button" class="voice-btn" id="voice-search" aria-label="Search by voice" title="Search by voice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg>
+            </button>
+            <button class="search-submit" type="submit">Search</button>
+          </form>
+          <div class="voice-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg> Search naturally, or tap the mic and just say it.</div>
+        </div>
+        <div class="hero-note">Thoughtful homes, <strong>handpicked for you</strong></div>
+      </section>
+
+      <main class="main" id="homes">
+        <div class="intro-row">
+          <div><div class="section-kicker">Your next chapter</div><h2>Homes you might love</h2></div>
+          <div class="match-label"><strong id="result-count">6 homes</strong> curated for you</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" aria-label="Filter homes">
+            <button class="filter-btn" id="price-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Price <span>⌄</span></button>
+            <button class="filter-btn" id="beds-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 16h18M5 10V6a2 2 0 0 1 2-2h3v6m4 0V4h3a2 2 0 0 1 2 2v4"/></svg> Beds & baths <span>⌄</span></button>
+            <button class="filter-btn" id="type-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l8-4v18m0-14h6v14M8 9v.01M8 12v.01M8 15v.01m8-1v.01m0 3v.01"/></svg> Home type <span>⌄</span></button>
+            <button class="filter-btn" id="more-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10m-7 6h4"/></svg> More filters</button>
+          </div>
+          <div class="toolbar-right">
+            <select class="sort-select" aria-label="Sort homes"><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select>
+            <button class="map-btn" id="map-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg><span>Map view</span></button>
+          </div>
+        </div>
+        <div class="active-filters"><span class="active-filter" id="filter-chip"><span id="filter-chip-text"></span><button aria-label="Remove filter" id="clear-filter">×</button></span></div>
+
+        <section class="listings" id="listing-grid" aria-label="Homes for sale">
+          <article class="property-card" data-price="895000" data-listing="sale" data-beds="2" data-type="apartment" data-search="brooklyn williamsburg sunny apartment park rooftop garden">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80')"><span class="tag">JUST LISTED</span><button class="heart" aria-label="Save Willow House"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 12</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$895,000</div><div class="beds">2 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,240 sqft</div></div><p class="address">48 Berry St, Williamsburg, Brooklyn</p><div class="card-bottom"><span class="property-name">Willow House</span><span class="listing-type">For sale</span></div></div>
+          </article>
+          <article class="property-card" data-price="1250000" data-listing="sale" data-beds="3" data-type="house" data-search="brooklyn park slope townhouse brownstone garden tree-lined">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80')"><span class="tag">OPEN SUN · 12–3</span><button class="heart" aria-label="Save The Maple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 18</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$1,250,000</div><div class="beds">3 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,860 sqft</div></div><p class="address">712 Carroll St, Park Slope, Brooklyn</p><div class="card-bottom"><span class="property-name">The Maple</span><span class="listing-type">For sale</span></div></div>
+          </article>
+          <article class="property-card" data-price="4200" data-listing="rent" data-beds="2" data-type="apartment" data-search="manhattan west village rental apartment quiet balcony">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80')"><span class="tag">PRICE IMPROVED</span><button class="heart" aria-label="Save West 10th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 9</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$4,200 <span>/ month</span></div><div class="beds">2 bd&nbsp; · &nbsp;1 ba&nbsp; · &nbsp;980 sqft</div></div><p class="address">76 W 10th St, West Village, Manhattan</p><div class="card-bottom"><span class="property-name">West 10th</span><span class="listing-type">For rent</span></div></div>
+          </article>
+          <article class="property-card" data-price="1450000" data-listing="sale" data-beds="4" data-type="house" data-search="queens astoria family home backyard garden house">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80')"><span class="tag">GREAT VALUE</span><button class="heart" aria-label="Save Juniper Place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 15</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$1,450,000</div><div class="beds">4 bd&nbsp; · &nbsp;3 ba&nbsp; · &nbsp;2,100 sqft</div></div><p class="address">31 35th St, Astoria, Queens</p><div class="card-bottom"><span class="property-name">Juniper Place</span><span class="listing-type">For sale</span></div></div>
+          </article>
+          <article class="property-card" data-price="675000" data-listing="sale" data-beds="1" data-type="apartment" data-search="brooklyn dumbo loft apartment waterfront views">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80')"><span class="tag">WATERFRONT</span><button class="heart" aria-label="Save Harbor Loft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 8</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$675,000</div><div class="beds">1 bd&nbsp; · &nbsp;1 ba&nbsp; · &nbsp;890 sqft</div></div><p class="address">60 Water St, DUMBO, Brooklyn</p><div class="card-bottom"><span class="property-name">Harbor Loft</span><span class="listing-type">For sale</span></div></div>
+          </article>
+          <article class="property-card" data-price="5600" data-listing="rent" data-beds="3" data-type="apartment" data-search="manhattan chelsea rental apartment terrace sunny">
+            <div class="property-image" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80')"><span class="tag">PRIVATE TERRACE</span><button class="heart" aria-label="Save The Sol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button><span class="photo-count">1 / 11</span></div>
+            <div class="card-body"><div class="price-line"><div class="price">$5,600 <span>/ month</span></div><div class="beds">3 bd&nbsp; · &nbsp;2 ba&nbsp; · &nbsp;1,350 sqft</div></div><p class="address">204 W 20th St, Chelsea, Manhattan</p><div class="card-bottom"><span class="property-name">The Sol</span><span class="listing-type">For rent</span></div></div>
+          </article>
+          <div class="empty-state" id="empty-state"><strong>No homes found just yet</strong>Try a different neighborhood or broaden your search.</div>
+        </section>
+        <div class="footer">A little more home, a little less searching. &nbsp;© 2025 Siddharth Infratech</div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <section class="assistant-panel" id="assistant-panel" aria-label="Siddharth Infratech home-finding assistant">
+      <div class="assistant-head">
+        <span class="assistant-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></span>
+        <div><div class="assistant-title">Siddharth Infratech assistant</div><div class="assistant-status"><span class="online-dot"></span>Here to help you find home</div></div>
+        <button class="close-chat" id="close-chat" aria-label="Close assistant">×</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="message bot">Hi Jordan! Tell me what you’re looking for — a neighborhood, a budget, or just a feeling. I’ll help narrow it down.</div>
+        <div class="quick-prompts"><button type="button">Under $900k</button><button type="button">More bedrooms</button><button type="button">Near a park</button></div>
+      </div>
+      <form class="chat-compose" id="chat-form">
+        <button type="button" class="chat-mic" id="chat-mic" aria-label="Speak to assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button>
+        <input id="chat-input" placeholder="Ask me anything..." aria-label="Message Siddharth Infratech assistant" autocomplete="off" />
+        <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+      </form>
+    </section>
+    <button class="assistant-toggle" id="assistant-toggle" aria-expanded="false" aria-controls="assistant-panel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+      <span>Ask Siddharth Infratech</span>
+    </button>
+    <script src="js/app.js"></script>
+  </body>
+</html>
